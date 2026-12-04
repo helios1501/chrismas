@@ -4,8 +4,8 @@
   "private": true,
   "description": "MÙA — Holiday Gift landing page (HTML/SCSS/JS) with VietQR bank transfer + email order confirmation",
   "scripts": {
-    "build": "sass scss/main.scss css/style.css --style=expanded --no-source-map",
-    "watch": "sass scss/main.scss css/style.css --watch --style=expanded",
+    "build": "node ./node_modules/sass/sass.js scss/main.scss css/style.css --style=expanded --no-source-map",
+    "watch": "node ./node_modules/sass/sass.js scss/main.scss css/style.css --watch --style=expanded",
     "dev": "npm run build && npx --yes http-server . -p 8080 -c-1"
   },
   "devDependencies": {
