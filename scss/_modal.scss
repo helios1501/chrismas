@@ -1,0 +1,422 @@
+@use "variables" as *;
+
+// ============================================
+//  Modal
+// ============================================
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.28s ease, visibility 0.28s ease;
+
+  &.is-open {
+    visibility: visible;
+    opacity: 1;
+
+    .modal__panel {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+  }
+
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(23, 62, 53, 0.52);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+
+  &__panel {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 520px;
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: $paper;
+    border-radius: $radius-lg;
+    box-shadow: $shadow-lg;
+    transform: translateY(22px) scale(0.97);
+    opacity: 0;
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+  }
+
+  &__close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 3;
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(234, 240, 231, 0.9);
+    color: $deep;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+
+    &:hover {
+      background: $sage-deep;
+      transform: rotate(90deg);
+    }
+
+    svg {
+      width: 18px;
+      height: 18px;
+    }
+  }
+
+  &__header {
+    padding: 40px 34px 26px;
+    text-align: center;
+    border-bottom: 1px solid rgba(23, 62, 53, 0.09);
+  }
+
+  &__eyebrow {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: $muted;
+  }
+
+  &__title {
+    margin-top: 14px;
+    font-size: clamp(25px, 4.4vw, 33px);
+    color: $deep;
+  }
+
+  &__subtitle {
+    margin-top: 12px;
+    font-size: 16px;
+    color: $muted;
+    font-style: italic;
+    font-family: $font-display;
+  }
+
+  &__body {
+    padding: 30px 34px 34px;
+  }
+
+  &__actions {
+    margin-top: 28px;
+    display: grid;
+    gap: 12px;
+  }
+
+  &__note {
+    margin-top: 26px;
+    padding: 14px 16px;
+    border-radius: $radius-sm;
+    background: $sage;
+    font-size: 13.5px;
+    color: $muted;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+
+    svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: $deep;
+    }
+
+    code {
+      font-size: 12.5px;
+      background: rgba(23, 62, 53, 0.08);
+      padding: 1px 5px;
+      border-radius: 3px;
+    }
+  }
+}
+
+// ============================================
+//  Payment (step 2) — QR
+// ============================================
+.pay {
+  &__summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 20px;
+    border-radius: $radius;
+    background: $sage;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+  }
+
+  &__thumb {
+    width: 52px;
+    height: 52px;
+    border-radius: $radius-sm;
+    object-fit: cover;
+    flex-shrink: 0;
+    background: $sage-deep;
+  }
+
+  &__name {
+    font-family: $font-display;
+    font-size: 17px;
+    color: $deep;
+    font-weight: 600;
+  }
+
+  &__qty {
+    font-size: 13px;
+    color: $muted;
+  }
+
+  &__amount {
+    text-align: right;
+    flex-shrink: 0;
+
+    span {
+      display: block;
+      font-size: 11.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: $muted;
+    }
+
+    strong {
+      font-family: $font-display;
+      font-size: 23px;
+      color: $deep;
+    }
+  }
+
+  &__qr {
+    margin: 26px auto 0;
+    padding: 20px;
+    border-radius: $radius;
+    background: $white;
+    border: 1px solid rgba(23, 62, 53, 0.1);
+    text-align: center;
+    max-width: 330px;
+  }
+
+  &__qr-img {
+    width: 100%;
+    max-width: 250px;
+    margin: 0 auto;
+    aspect-ratio: 1;
+    object-fit: contain;
+    border-radius: $radius-sm;
+    background: $white;
+  }
+
+  &__qr-hint {
+    margin-top: 14px;
+    font-size: 13.5px;
+    color: $muted;
+  }
+
+  &__bank {
+    margin-top: 22px;
+    border-radius: $radius;
+    border: 1px solid rgba(23, 62, 53, 0.12);
+    overflow: hidden;
+  }
+
+  &__bank-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 13px 18px;
+    font-size: 14px;
+    border-bottom: 1px solid rgba(23, 62, 53, 0.09);
+
+    &:last-child {
+      border-bottom: 0;
+    }
+
+    span {
+      color: $muted;
+      flex-shrink: 0;
+    }
+
+    strong {
+      color: $deep;
+      font-weight: 600;
+      text-align: right;
+      word-break: break-all;
+    }
+  }
+
+  &__copy {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: 8px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: $sage;
+    color: $deep;
+    font-size: 11.5px;
+    font-weight: 600;
+    vertical-align: middle;
+
+    svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    &:hover {
+      background: $sage-deep;
+    }
+  }
+
+  &__actions {
+    margin-top: 26px;
+    display: grid;
+    gap: 12px;
+  }
+
+  &__back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 14px;
+    color: $muted;
+    transition: color 0.2s ease;
+
+    svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    &:hover {
+      color: $deep;
+    }
+  }
+}
+
+// ============================================
+//  Success state
+// ============================================
+.success {
+  text-align: center;
+  padding: 54px 34px 44px;
+
+  &__icon {
+    width: 78px;
+    height: 78px;
+    margin: 0 auto 26px;
+    border-radius: 50%;
+    background: $sage;
+    display: grid;
+    place-items: center;
+    color: $deep;
+
+    svg {
+      width: 36px;
+      height: 36px;
+    }
+  }
+
+  &__title {
+    font-size: 29px;
+    color: $deep;
+  }
+
+  &__text {
+    margin: 14px auto 0;
+    max-width: 42ch;
+    color: $muted;
+    font-size: 15.5px;
+  }
+
+  &__code {
+    display: inline-block;
+    margin-top: 24px;
+    padding: 12px 22px;
+    border-radius: 999px;
+    background: $sage;
+    font-family: $font-display;
+    font-size: 19px;
+    font-weight: 600;
+    color: $deep;
+    letter-spacing: 0.06em;
+  }
+
+  &__meta {
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(23, 62, 53, 0.1);
+    text-align: left;
+  }
+
+  &__row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 8px 0;
+    font-size: 14px;
+
+    span {
+      color: $muted;
+    }
+
+    strong {
+      color: $deep;
+      font-weight: 600;
+      text-align: right;
+    }
+  }
+
+  &__actions {
+    margin-top: 30px;
+    display: grid;
+    gap: 12px;
+  }
+}
+
+// ============================================
+//  Toast
+// ============================================
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 200;
+  transform: translate(-50%, 140%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 22px;
+  border-radius: 999px;
+  background: $deep;
+  color: $paper;
+  font-size: 14.5px;
+  box-shadow: $shadow-lg;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+  opacity: 0;
+  max-width: calc(100vw - 40px);
+
+  &.is-shown {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+
+  svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+}

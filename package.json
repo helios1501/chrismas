@@ -1,0 +1,14 @@
+{
+  "name": "mua-holiday-gift-landing",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MÙA — Holiday Gift landing page (HTML/SCSS/JS) with VietQR bank transfer + email order confirmation",
+  "scripts": {
+    "build": "sass scss/main.scss css/style.css --style=expanded --no-source-map",
+    "watch": "sass scss/main.scss css/style.css --watch --style=expanded",
+    "dev": "npm run build && npx --yes http-server . -p 8080 -c-1"
+  },
+  "devDependencies": {
+    "sass": "^1.108.2"
+  }
+}

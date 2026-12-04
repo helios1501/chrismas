@@ -1,0 +1,1023 @@
+@use "variables" as *;
+
+// ============================================
+//  Reset & base
+// ============================================
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: $font-body;
+  font-size: 16px;
+  line-height: 1.5;
+  color: $ink;
+  background: $page;
+  overflow-x: hidden;
+
+  &.is-locked {
+    overflow: hidden;
+  }
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: $font-display;
+  font-weight: 400;
+  line-height: 1.2;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 2px solid $deep;
+  outline-offset: 3px;
+}
+
+// ============================================
+//  Kicker — small uppercase label
+// ============================================
+.kicker {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: $accent;
+
+  &--center {
+    width: 100%;
+    text-align: center;
+  }
+
+  &--gold {
+    color: $gold;
+  }
+}
+
+// ============================================
+//  Buttons
+// ============================================
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 26px;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease,
+    border-color 0.2s ease, transform 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+}
+
+.btn--solid {
+  background: $deep;
+  color: $paper;
+
+  &:hover {
+    background: $deep-soft;
+  }
+}
+
+.btn--outline {
+  background: $paper;
+  color: $deep;
+  border: 1px solid $line;
+
+  &:hover {
+    border-color: $deep;
+  }
+}
+
+.btn--block {
+  width: 100%;
+}
+
+.btn--lg {
+  padding: 18px 20px;
+}
+
+// ============================================
+//  Announcement bar
+// ============================================
+.announce {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: $deep;
+  padding: 10px 0;
+  overflow: hidden;
+
+  &__text {
+    font-size: 12px;
+    line-height: 1.5;
+    color: $paper;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+// ============================================
+//  Navigation
+// ============================================
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 24px $gutter;
+  background: $paper;
+  transition: box-shadow 0.3s ease;
+
+  &.is-scrolled {
+    box-shadow: 0 1px 0 rgba(23, 62, 53, 0.08);
+  }
+
+  &__brand {
+    font-family: $font-display;
+    font-size: 44px;
+    line-height: 1.5;
+    color: $deep;
+    flex-shrink: 0;
+  }
+
+  &__menu {
+    display: none;
+
+    @media (min-width: $bp-lg) {
+      display: flex;
+      align-items: center;
+      gap: 34px;
+    }
+  }
+
+  &__link {
+    position: relative;
+    font-size: 14px;
+    color: $deep;
+    padding-bottom: 3px;
+    transition: color 0.2s ease;
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1px;
+      background: $deep;
+      transition: width 0.25s ease;
+    }
+
+    &:hover::after {
+      width: 100%;
+    }
+
+    &--active {
+      font-weight: 500;
+
+      &::after {
+        width: 100%;
+      }
+    }
+  }
+
+  .btn {
+    padding: 16px 26px;
+  }
+}
+
+// ============================================
+//  Hero
+// ============================================
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 52px;
+  padding: 24px 56px 64px 80px;
+  background: $paper;
+  overflow: hidden;
+
+  @media (min-width: $bp-lg) {
+    flex-direction: row;
+  }
+
+  &__copy,
+  &__media {
+    position: relative;
+    z-index: 1;
+  }
+
+  &__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    align-items: flex-start;
+    width: 100%;
+    max-width: 564px;
+    flex-shrink: 0;
+  }
+
+  &__eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: $accent;
+  }
+
+  &__title {
+    font-size: 64px;
+    line-height: 1.16;
+    color: $deep;
+    width: 100%;
+
+    span {
+      display: block;
+    }
+  }
+
+  &__lead {
+    font-size: 17px;
+    line-height: 1.75;
+    color: $muted;
+    width: 100%;
+  }
+
+  &__offer {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  &__price {
+    font-family: $font-display;
+    font-size: 32px;
+    line-height: 1.5;
+    color: $deep;
+  }
+
+  &__price-old {
+    font-size: 16px;
+    line-height: 1.5;
+    color: $muted;
+    text-decoration: line-through;
+    text-decoration-thickness: 1px;
+  }
+
+  &__badge {
+    background: $accent-soft;
+    color: $accent;
+    border-radius: 30px;
+    padding: 5px 10px;
+    font-size: 11px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  &__note {
+    font-size: 12px;
+    line-height: 1.5;
+    color: $muted;
+  }
+
+  &__media {
+    position: relative;
+    flex-shrink: 0;
+    width: 100%;
+    height: 630px;
+    border-radius: 180px 180px 10px 10px;
+    overflow: hidden;
+    background: $sage;
+
+    img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      object-fit: cover;
+    }
+  }
+}
+
+// ============================================
+//  Promises strip
+// ============================================
+.promises {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  background: $sage;
+  padding: 27px $gutter;
+}
+
+.promise {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  &__num {
+    font-family: $font-display;
+    font-style: italic;
+    font-size: 15px;
+    color: $accent;
+  }
+
+  &__label {
+    font-size: 14px;
+    font-weight: 500;
+    color: $deep;
+  }
+}
+
+// ============================================
+//  Inside the box
+// ============================================
+.inside {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding: $gutter;
+
+  &__head {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+    width: 100%;
+  }
+
+  &__title {
+    font-size: 42px;
+    color: $deep;
+    text-align: center;
+  }
+
+  &__lead {
+    font-size: 15px;
+    color: $muted;
+    text-align: center;
+  }
+
+  &__grid {
+    display: grid;
+    gap: 24px;
+    width: 100%;
+
+    @media (min-width: $bp-md) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+}
+
+.gift {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: flex-start;
+  min-width: 0;
+
+  &__media {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    border-radius: $radius;
+    overflow: hidden;
+    background: $sage-deep;
+
+    img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      object-fit: cover;
+    }
+  }
+
+  &__name {
+    font-size: 26px;
+    line-height: 1.5;
+    color: $deep;
+  }
+
+  &__text {
+    font-size: 14px;
+    color: $muted;
+  }
+}
+
+// ============================================
+//  A little ritual (dark band)
+// ============================================
+.ritual {
+  display: flex;
+  align-items: center;
+  gap: 80px;
+  background: $deep;
+  padding: 64px $gutter;
+
+  &__media {
+    position: relative;
+    flex: 1;
+    max-width: 580px;
+    height: 460px;
+    flex-shrink: 0;
+    border-radius: $radius;
+    overflow: hidden;
+    background: $deep-soft;
+
+    img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      object-fit: cover;
+    }
+  }
+
+  &__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    align-items: flex-start;
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  &__title {
+    font-size: 44px;
+    line-height: 1.25;
+    color: $paper;
+
+    span {
+      display: block;
+    }
+  }
+
+  &__text {
+    font-size: 16px;
+    line-height: 1.5;
+    color: #dae2d8;
+  }
+
+  &__link {
+    padding-top: 12px;
+    font-size: 15px;
+    font-weight: 500;
+    color: $paper;
+    transition: opacity 0.2s ease;
+
+    &:hover {
+      opacity: 0.75;
+    }
+  }
+}
+
+// ============================================
+//  Gift details
+// ============================================
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding: $gutter;
+
+  &__head {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+    width: 100%;
+  }
+
+  &__title {
+    font-size: 40px;
+    color: $deep;
+    text-align: center;
+  }
+
+  &__grid {
+    display: grid;
+    gap: 50px;
+    width: 100%;
+
+    @media (min-width: $bp-md) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+}
+
+.detail {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+  min-width: 0;
+
+  &__num {
+    font-family: $font-display;
+    font-style: italic;
+    font-size: 36px;
+    line-height: 1.5;
+    color: $accent;
+  }
+
+  &__title {
+    font-family: $font-body;
+    font-size: 19px;
+    font-weight: 500;
+    color: $deep;
+  }
+
+  &__text {
+    font-size: 14px;
+    color: $muted;
+  }
+}
+
+// ============================================
+//  Checkout
+// ============================================
+.checkout {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  align-items: flex-start;
+  background: $sage;
+  padding: $gutter;
+
+  &__head {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+    width: 100%;
+  }
+
+  &__title {
+    font-size: 46px;
+    color: $deep;
+  }
+
+  &__lead {
+    font-size: 15px;
+    color: $muted;
+  }
+
+  &__body {
+    display: flex;
+    gap: 56px;
+    align-items: flex-start;
+    width: 100%;
+  }
+}
+
+// Order summary
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: flex-start;
+  flex-shrink: 0;
+
+  &__media {
+    position: relative;
+    width: 100%;
+    height: 265px;
+    border-radius: $radius;
+    overflow: hidden;
+    background: $sage-deep;
+
+    img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      object-fit: cover;
+    }
+  }
+
+  &__name {
+    font-size: 30px;
+    line-height: 1.5;
+    color: $deep;
+  }
+
+  &__text {
+    font-size: 14px;
+    line-height: 1.5;
+    color: $muted;
+  }
+
+  &__wrap {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid $deep;
+    border-radius: $radius-sm;
+    font-size: 13px;
+    line-height: 1.5;
+    color: $deep;
+  }
+
+  &__row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    width: 100%;
+    font-size: 14px;
+    line-height: 1.5;
+
+    span {
+      color: $muted;
+    }
+
+    strong {
+      font-weight: 500;
+      color: $deep;
+    }
+  }
+
+  &__total {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    width: 100%;
+    padding-top: 16px;
+    border-top: 1px solid $line-soft;
+
+    span {
+      font-size: 16px;
+      font-weight: 500;
+      color: $deep;
+    }
+
+    strong {
+      font-family: $font-display;
+      font-size: 28px;
+      font-weight: 400;
+      color: $deep;
+    }
+  }
+}
+
+// ============================================
+//  Form
+// ============================================
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: flex-start;
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 30px 32px;
+  background: $white;
+  border-radius: $radius-lg;
+
+  &__title {
+    font-size: 25px;
+    line-height: 1.5;
+    color: $deep;
+    width: 100%;
+  }
+
+  &__tag {
+    font-size: 10px;
+    font-weight: 500;
+    color: $accent;
+    width: 100%;
+  }
+
+  &__row {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    width: 100%;
+
+    > .field {
+      flex: 1 1 0;
+      min-width: 0;
+    }
+  }
+
+  &__note {
+    font-size: 11px;
+    line-height: 1.5;
+    color: $muted;
+    width: 100%;
+  }
+}
+
+// ============================================
+//  Form fields
+// ============================================
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+  width: 100%;
+
+  &__label {
+    font-size: 12px;
+    font-weight: 500;
+    color: $deep;
+    width: 100%;
+
+    &--standalone {
+      margin-bottom: -12px;
+    }
+  }
+
+  &__control {
+    width: 100%;
+    padding: 13px 16px;
+    border: 1px solid $line-soft;
+    border-radius: $radius-sm;
+    background: $white;
+    font-size: 13px;
+    line-height: 1.5;
+    color: $ink;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+    &::placeholder {
+      color: $muted;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: $deep;
+      box-shadow: 0 0 0 3px rgba(23, 62, 53, 0.1);
+    }
+
+    &.is-invalid {
+      border-color: $accent;
+      box-shadow: 0 0 0 3px rgba(164, 62, 70, 0.12);
+    }
+  }
+
+  textarea.field__control {
+    resize: vertical;
+    min-height: 78px;
+  }
+
+  select.field__control {
+    appearance: none;
+    cursor: pointer;
+  }
+
+  &__error {
+    display: none;
+    font-size: 12px;
+    color: $accent;
+
+    &.is-shown {
+      display: block;
+    }
+  }
+}
+
+// Payment options
+.pay-options {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.pay-option {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid $deep;
+  border-radius: $radius-sm;
+  background: $sage;
+  font-size: 12px;
+  font-weight: 500;
+  color: $deep;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+
+  input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  &:has(input:checked) {
+    border-color: $deep;
+    background: $sage;
+  }
+}
+
+// ============================================
+//  Questions
+// ============================================
+.questions {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  align-items: flex-start;
+  padding: 72px 160px;
+
+  &__title {
+    font-size: 40px;
+    color: $deep;
+    text-align: center;
+    width: 100%;
+  }
+}
+
+.qa {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+  width: 100%;
+  padding-bottom: 22px;
+  border-bottom: 1px solid $line-soft;
+
+  &__q {
+    font-size: 16px;
+    font-weight: 500;
+    color: $deep;
+    width: 100%;
+  }
+
+  &__a {
+    font-size: 14px;
+    color: $muted;
+    width: 100%;
+  }
+}
+
+// ============================================
+//  Footer
+// ============================================
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  align-items: flex-start;
+  background: $deep;
+  padding: 44px $gutter;
+
+  &__top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 32px;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  &__brand {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-start;
+  }
+
+  &__logo {
+    font-family: $font-display;
+    font-size: 48px;
+    line-height: 1.5;
+    color: $paper;
+  }
+
+  &__tagline {
+    font-size: 14px;
+    color: #d9e2d8;
+  }
+
+  &__nav {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+    font-size: 13px;
+    color: $paper;
+
+    a {
+      transition: opacity 0.2s ease;
+
+      &:hover {
+        opacity: 0.7;
+      }
+    }
+  }
+
+  &__legal {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    width: 100%;
+    font-size: 11px;
+    color: #c6d3c9;
+  }
+}
+
+// ============================================
+//  Reveal on scroll
+// ============================================
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+
+  &.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+.wrap-inner {
+  max-width: $container;
+  margin-inline: auto;
+}

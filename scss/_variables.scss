@@ -1,0 +1,43 @@
+// ============================================
+//  MÙA — Holiday Gift Landing
+//  Design tokens (from Figma design)
+// ============================================
+
+// Palette
+$paper:        #f8f5ed;
+$page:         #f9f7f1;
+$sage:         #eaf0e7;
+$sage-deep:    #d8ddd3;
+$deep:         #173e35;
+$deep-soft:    #244b41;
+$ink:          #173e35;
+$muted:        #66736a;
+$white:        #ffffff;
+$accent:       #a43e46;
+$accent-soft:  #f2e2de;
+$gold:         #d7c19c;
+$line:         #dadfd5;
+$line-soft:    #d8ddd3;
+
+// Typography
+$font-display: "Playfair Display", "Georgia", "Times New Roman", serif;
+$font-body: "Be Vietnam Pro", -apple-system, "Segoe UI", "Helvetica Neue", sans-serif;
+
+// Spacing
+$radius-sm: 5px;
+$radius:    8px;
+$radius-lg: 10px;
+
+$shadow-sm: 0 2px 8px rgba(23, 62, 53, 0.06);
+$shadow:    0 12px 32px rgba(23, 62, 53, 0.10);
+$shadow-lg: 0 24px 60px rgba(23, 62, 53, 0.18);
+
+// Layout
+$container: 1440px;
+$gutter:    80px;
+
+// Breakpoints
+$bp-sm: 560px;
+$bp-md: 820px;
+$bp-lg: 1080px;
+$bp-xl: 1280px;

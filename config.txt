@@ -1,0 +1,5 @@
+acc=01828811502
+bank=TPBank
+holder=Ngo Thanh Loc
+store=MUA GIFT
+email=donhang@muagift.vn

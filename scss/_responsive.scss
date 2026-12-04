@@ -1,0 +1,644 @@
+@use 'variables' as *;
+
+// ============================================
+//  Responsive — MÙA landing page
+//  Base styles describe the 1440px Figma artboard.
+//  These rules scale the layout down gracefully.
+// ============================================
+
+// --------------------------------------------
+//  Fluid type & spacing helpers
+// --------------------------------------------
+@mixin fluid-size($min, $max, $from: 375, $to: 1440) {
+  font-size: clamp(
+    #{$min}px,
+    #{($max - $min) * 100 / ($to - $from)}vw + #{$min - ($max - $min) * $from / ($to - $from)}px,
+    #{$max}px
+  );
+}
+
+// --------------------------------------------
+//  ≤ 1280px — tighter desktop gutters
+// --------------------------------------------
+@media (max-width: $bp-xl) {
+  .nav {
+    padding-inline: 40px;
+  }
+
+  .hero {
+    padding: 24px 40px 56px;
+    gap: 44px;
+
+    &__copy {
+      max-width: 520px;
+    }
+
+    &__title {
+      font-size: 56px;
+    }
+
+    &__media {
+      height: 540px;
+      border-radius: 150px 150px 10px 10px;
+    }
+  }
+
+  .inside,
+  .details,
+  .checkout {
+    padding: 64px 40px;
+  }
+
+  .ritual {
+    padding: 56px 40px;
+    gap: 56px;
+
+    &__media {
+      height: 400px;
+    }
+
+    &__title {
+      font-size: 38px;
+    }
+  }
+
+  .questions {
+    padding: 64px 96px;
+  }
+
+  .footer {
+    padding: 40px 40px;
+  }
+}
+
+// --------------------------------------------
+//  ≤ 1080px — hero stacks, tablet layout
+// --------------------------------------------
+@media (max-width: $bp-lg) {
+  .announce__text {
+    padding-inline: 16px;
+    white-space: normal;
+    line-height: 1.4;
+  }
+
+  .nav {
+    padding: 18px 32px;
+    gap: 16px;
+
+    &__brand {
+      font-size: 36px;
+    }
+
+    .btn {
+      padding: 13px 20px;
+      font-size: 14px;
+    }
+  }
+
+  .hero {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 24px 32px 48px;
+    gap: 40px;
+
+    &__copy {
+      max-width: 100%;
+      gap: 20px;
+    }
+
+    &__title {
+      font-size: clamp(38px, 7vw, 52px);
+    }
+
+    &__lead {
+      font-size: 16px;
+      max-width: 56ch;
+    }
+
+    &__media {
+      height: auto;
+      aspect-ratio: 16 / 11;
+      border-radius: 120px 120px 10px 10px;
+    }
+  }
+
+  .promises {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 24px 32px;
+  }
+
+  .inside,
+  .details,
+  .checkout {
+    padding: 56px 32px;
+    gap: 32px;
+  }
+
+  .inside__title {
+    font-size: clamp(30px, 5vw, 38px);
+  }
+
+  .details__title {
+    font-size: clamp(30px, 4.6vw, 36px);
+  }
+
+  .checkout__title {
+    font-size: clamp(34px, 5.4vw, 42px);
+  }
+
+  .ritual {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 48px 32px;
+    gap: 36px;
+
+    &__media {
+      max-width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 10;
+    }
+
+    &__title {
+      font-size: clamp(32px, 5.4vw, 40px);
+    }
+  }
+
+  .checkout__body {
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .summary {
+    width: 100%;
+
+    &__media {
+      height: auto;
+      aspect-ratio: 16 / 9;
+    }
+  }
+
+  .form {
+    width: 100%;
+    padding: 28px 26px;
+  }
+
+  .questions {
+    padding: 56px 48px;
+  }
+
+  .footer {
+    padding: 40px 32px;
+  }
+}
+
+// --------------------------------------------
+//  ≤ 820px — large phone / small tablet
+// --------------------------------------------
+@media (max-width: $bp-md) {
+  .wrap-inner {
+    padding-inline: 0;
+  }
+
+  .nav {
+    padding: 14px 20px;
+    gap: 12px;
+
+    &__brand {
+      font-size: 30px;
+    }
+
+    .btn {
+      padding: 11px 16px;
+      font-size: 13.5px;
+    }
+  }
+
+  .hero {
+    padding: 16px 20px 40px;
+    gap: 32px;
+
+    &__title {
+      font-size: clamp(32px, 8.4vw, 44px);
+    }
+
+    &__lead {
+      font-size: 15.5px;
+      line-height: 1.65;
+    }
+
+    &__offer {
+      gap: 12px;
+    }
+
+    &__price {
+      font-size: 28px;
+    }
+
+    &__actions {
+      width: 100%;
+
+      .btn {
+        flex: 1 1 100%;
+      }
+    }
+
+    &__media {
+      aspect-ratio: 4 / 3;
+      border-radius: 90px 90px 10px 10px;
+    }
+  }
+
+  .promises {
+    padding: 22px 20px;
+    gap: 12px;
+  }
+
+  .promise {
+    gap: 12px;
+
+    &__label {
+      font-size: 13.5px;
+    }
+  }
+
+  .inside,
+  .details,
+  .checkout {
+    padding: 48px 20px;
+    gap: 28px;
+  }
+
+  .inside__grid,
+  .details__grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .gift {
+    &__media {
+      height: auto;
+      aspect-ratio: 4 / 3;
+    }
+
+    &__name {
+      font-size: 22px;
+    }
+  }
+
+  .ritual {
+    padding: 40px 20px;
+    gap: 28px;
+
+    &__media {
+      aspect-ratio: 4 / 3;
+    }
+
+    &__title {
+      font-size: clamp(28px, 7.4vw, 36px);
+    }
+
+    &__text {
+      font-size: 15px;
+    }
+  }
+
+  .details__grid {
+    gap: 28px;
+  }
+
+  .detail {
+    &__num {
+      font-size: 30px;
+    }
+
+    &__title {
+      font-size: 18px;
+    }
+  }
+
+  .checkout__body {
+    gap: 28px;
+  }
+
+  .form {
+    padding: 24px 20px;
+
+    &__row {
+      flex-direction: column;
+      gap: 16px;
+      width: 100%;
+
+      > .field {
+        width: 100%;
+      }
+    }
+  }
+
+  .pay-options {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .questions {
+    padding: 44px 20px;
+    gap: 24px;
+
+    &__title {
+      font-size: clamp(28px, 7vw, 34px);
+    }
+  }
+
+  .qa {
+    padding-bottom: 18px;
+
+    &__q {
+      font-size: 15px;
+    }
+  }
+
+  .footer {
+    padding: 36px 20px;
+    gap: 24px;
+
+    &__top {
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    &__logo {
+      font-size: 40px;
+    }
+
+    &__nav {
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    &__legal {
+      flex-direction: column;
+      gap: 8px;
+    }
+  }
+}
+
+// --------------------------------------------
+//  ≤ 560px — phone
+// --------------------------------------------
+@media (max-width: $bp-sm) {
+  .wrap-inner {
+    padding-inline: 16px;
+  }
+
+  .nav {
+    padding: 12px 16px;
+
+    &__brand {
+      font-size: 26px;
+    }
+
+    .btn {
+      padding: 10px 14px;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+  }
+
+  .hero {
+    padding: 12px 16px 32px;
+    gap: 28px;
+
+    &__title {
+      font-size: clamp(28px, 9vw, 36px);
+      line-height: 1.2;
+    }
+
+    &__lead {
+      font-size: 15px;
+    }
+
+    &__offer {
+      gap: 10px;
+    }
+
+    &__price {
+      font-size: 26px;
+    }
+
+    &__price-old {
+      font-size: 14px;
+    }
+
+    &__badge {
+      font-size: 10.5px;
+      padding: 4px 9px;
+    }
+
+    &__media {
+      aspect-ratio: 1 / 1;
+      border-radius: 72px 72px 8px 8px;
+    }
+  }
+
+  .promises {
+    padding: 20px 16px;
+  }
+
+  .inside,
+  .details,
+  .checkout {
+    padding: 40px 16px;
+    gap: 24px;
+  }
+
+  .inside__title,
+  .details__title,
+  .checkout__title {
+    font-size: clamp(24px, 7.4vw, 30px);
+  }
+
+  .inside__lead,
+  .checkout__lead {
+    font-size: 14px;
+  }
+
+  .kicker {
+    font-size: 11px;
+    letter-spacing: 1.6px;
+  }
+
+  .gift {
+    &__media {
+      aspect-ratio: 1 / 1;
+    }
+  }
+
+  .ritual {
+    padding: 32px 16px;
+
+    &__media {
+      aspect-ratio: 1 / 1;
+    }
+
+    &__title {
+      font-size: clamp(25px, 7.6vw, 32px);
+    }
+  }
+
+  .detail__num {
+    font-size: 26px;
+  }
+
+  .summary {
+    &__media {
+      aspect-ratio: 1 / 1;
+    }
+
+    &__name {
+      font-size: 24px;
+    }
+  }
+
+  .form {
+    padding: 20px 16px;
+
+    &__title {
+      font-size: 21px;
+    }
+  }
+
+  .field__control {
+    font-size: 16px; // tránh zoom trên iOS
+    padding: 12px 14px;
+  }
+
+  .pay-option {
+    font-size: 12.5px;
+    padding: 13px;
+  }
+
+  .questions {
+    padding: 36px 16px;
+  }
+
+  .footer {
+    padding: 32px 16px;
+  }
+}
+
+// --------------------------------------------
+//  ≤ 380px — phone nhỏ
+// --------------------------------------------
+@media (max-width: 380px) {
+  .nav__brand {
+    font-size: 22px;
+  }
+
+  .nav .btn {
+    padding: 9px 11px;
+    font-size: 12px;
+  }
+
+  .hero__title {
+    font-size: 26px;
+  }
+
+  .hero__media {
+    border-radius: 56px 56px 8px 8px;
+  }
+
+  .btn {
+    padding: 13px 18px;
+    font-size: 14px;
+  }
+
+  .btn--lg {
+    padding: 15px 18px;
+  }
+}
+
+// --------------------------------------------
+//  Modal responsive
+// --------------------------------------------
+@media (max-width: $bp-sm) {
+  .modal {
+    padding: 0;
+    align-items: flex-end;
+
+    &__panel {
+      max-width: 100%;
+      max-height: 92vh;
+      border-radius: $radius-lg $radius-lg 0 0;
+      transform: translateY(100%);
+    }
+
+    &__header {
+      padding: 32px 22px 20px;
+    }
+
+    &__body {
+      padding: 22px 20px 28px;
+    }
+  }
+
+  .pay {
+    &__summary {
+      flex-wrap: wrap;
+      padding: 14px 16px;
+    }
+
+    &__qr {
+      padding: 16px;
+      max-width: 100%;
+    }
+
+    &__bank-row {
+      flex-direction: column;
+      gap: 4px;
+
+      strong {
+        text-align: left;
+      }
+    }
+  }
+
+  .success {
+    padding: 40px 22px 32px;
+
+    &__row {
+      flex-direction: column;
+      gap: 2px;
+
+      strong {
+        text-align: left;
+      }
+    }
+  }
+
+  .toast {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    transform: translateY(140%);
+    justify-content: center;
+
+    &.is-shown {
+      transform: translateY(0);
+    }
+  }
+}
+
+// --------------------------------------------
+//  Điều chỉnh chiều cao theo viewport thấp
+// --------------------------------------------
+@media (max-height: 700px) and (min-width: $bp-sm) {
+  .hero__media {
+    height: 460px;
+  }
+
+  .ritual__media {
+    height: 340px;
+  }
+}
+
