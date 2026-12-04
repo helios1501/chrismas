@@ -1,7 +1,8 @@
 node_modules/
 public/
-.DS_Store
+*.map
 *.log
+.DS_Store
 .vercel
 .env*.local
 npm-debug.log*
