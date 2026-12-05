@@ -1,6 +1,7 @@
 /* ============================================
  *  MÙA — Holiday Gift Landing
- *  Vanilla JS: nav state, forms, VietQR, email
+ *  Vanilla JS: nav state, slider, sticky buy bar,
+ *  announcement rotator, forms, VietQR.
  * ============================================ */
 (function () {
   'use strict';
@@ -128,6 +129,215 @@
     e.preventDefault();
     target.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
+
+  // ------------------------------------------
+  //  Announcement — chạy quảng cáo luân phiên
+  // ------------------------------------------
+  function initAnnounce() {
+    const items = $$('[data-announce]');
+    if (items.length < 2) return;
+
+    let index = 0;
+
+    const show = (next) => {
+      const current = items[index];
+      const incoming = items[next];
+
+      current.classList.remove('is-active');
+      current.classList.add('is-out');
+
+      // Ẩn hẳn item cũ sau khi animation trượt ra kết thúc
+      window.setTimeout(() => {
+        current.hidden = true;
+        current.classList.remove('is-out');
+      }, 550);
+
+      incoming.hidden = false;
+      // ép reflow để transition chạy lại từ đầu
+      void incoming.offsetWidth;
+      incoming.classList.add('is-active');
+
+      index = next;
+    };
+
+    const interval = window.setInterval(() => {
+      show((index + 1) % items.length);
+    }, 4200);
+
+    // Dừng vòng lặp khi tab không active
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) window.clearInterval(interval);
+    });
+  }
+
+  // ------------------------------------------
+  //  Gallery — ảnh lớn + dải thumbnail bên dưới
+  // ------------------------------------------
+  function initSlider() {
+    const gallery = $('#gallery');
+    const track = $('#slider-track');
+    const thumbsWrap = $('#slider-thumbs');
+    const counter = $('#gallery-counter');
+    if (!gallery || !track) return;
+
+    const slides = $$('.gallery__slide', track);
+    if (!slides.length) return;
+
+    let index = 0;
+    let timer = null;
+
+    const render = () => {
+      track.style.transform = 'translateX(-' + index * 100 + '%)';
+
+      $$('.gallery__thumb', thumbsWrap).forEach((thumb, i) => {
+        thumb.classList.toggle('is-active', i === index);
+        thumb.setAttribute('aria-selected', i === index ? 'true' : 'false');
+      });
+
+      slides.forEach((slide, i) => {
+        slide.setAttribute('aria-hidden', i === index ? 'false' : 'true');
+      });
+
+      if (counter) {
+        counter.textContent = index + 1 + ' / ' + slides.length;
+      }
+    };
+
+    const goTo = (next) => {
+      index = (next + slides.length) % slides.length;
+      render();
+    };
+
+    // Dải thumbnail
+    if (thumbsWrap) {
+      slides.forEach((slide, i) => {
+        const img = slide.querySelector('img');
+        if (!img) return;
+
+        const thumb = document.createElement('button');
+        thumb.type = 'button';
+        thumb.className = 'gallery__thumb';
+        thumb.setAttribute('role', 'tab');
+        thumb.setAttribute('aria-label', 'Xem ảnh ' + (i + 1));
+
+        const thumbImg = document.createElement('img');
+        thumbImg.src = img.currentSrc || img.src;
+        thumbImg.alt = '';
+        thumbImg.loading = 'lazy';
+        thumb.appendChild(thumbImg);
+
+        thumb.addEventListener('click', () => {
+          goTo(i);
+          restart();
+        });
+
+        thumbsWrap.appendChild(thumb);
+      });
+    }
+
+    // Prev / Next
+    const prev = $('[data-slider-prev]');
+    const next = $('[data-slider-next]');
+
+    if (prev) {
+      prev.addEventListener('click', () => {
+        goTo(index - 1);
+        restart();
+      });
+    }
+
+    if (next) {
+      next.addEventListener('click', () => {
+        goTo(index + 1);
+        restart();
+      });
+    }
+
+    // Vuốt ngang trên mobile
+    let touchX = null;
+    track.addEventListener(
+      'touchstart',
+      (e) => {
+        touchX = e.touches[0].clientX;
+      },
+      { passive: true }
+    );
+
+    track.addEventListener(
+      'touchend',
+      (e) => {
+        if (touchX === null) return;
+        const diff = e.changedTouches[0].clientX - touchX;
+        if (Math.abs(diff) > 45) {
+          goTo(diff < 0 ? index + 1 : index - 1);
+          restart();
+        }
+        touchX = null;
+      },
+      { passive: true }
+    );
+
+    // Tự động chạy
+    const start = () => {
+      if (timer) window.clearInterval(timer);
+      timer = window.setInterval(() => goTo(index + 1), 5000);
+    };
+
+    const restart = () => {
+      if (timer) window.clearInterval(timer);
+      timer = window.setInterval(() => goTo(index + 1), 5000);
+    };
+
+    gallery.addEventListener('mouseenter', () => {
+      if (timer) window.clearInterval(timer);
+    });
+
+    gallery.addEventListener('mouseleave', start);
+
+    render();
+    start();
+  }
+
+  // ------------------------------------------
+  //  Accordion (mô tả, hệ thống cửa hàng)
+  // ------------------------------------------
+  function initAccordions() {
+    $$('.accordion').forEach((acc) => {
+      const trigger = $('.accordion__trigger', acc);
+      if (!trigger) return;
+
+      // Khởi tạo trạng thái từ aria-expanded
+      if (trigger.getAttribute('aria-expanded') === 'true') {
+        acc.classList.add('is-open');
+      }
+
+      trigger.addEventListener('click', () => {
+        const open = trigger.getAttribute('aria-expanded') === 'true';
+        trigger.setAttribute('aria-expanded', open ? 'false' : 'true');
+        acc.classList.toggle('is-open', !open);
+      });
+    });
+  }
+
+  // ------------------------------------------
+  //  Sticky buy bar — neo xuống phần nhập thông tin
+  // ------------------------------------------
+  function initBuybar() {
+    const buybar = $('#buybar');
+    if (!buybar) return;
+
+    const toggle = () => {
+      // Ẩn khi đang ở trong vùng form, để không che nút "Xác nhận đặt quà"
+      const checkout = $('#checkout');
+      const inCheckout =
+        checkout && checkout.getBoundingClientRect().top < window.innerHeight * 0.75;
+
+      buybar.classList.toggle('is-shown', !inCheckout);
+    };
+
+    window.addEventListener('scroll', toggle, { passive: true });
+    toggle();
+  }
 
   // ------------------------------------------
   //  Modal
@@ -273,14 +483,12 @@
       recipient: '',
       phone: '',
       address: '',
-      email: '',
       note: '',
       date: '',
       occasion: ''
     },
     buyer: {
       name: '',
-      email: '',
       phone: ''
     },
     orderCode: '',
@@ -300,14 +508,12 @@
     state.order.recipient = $('#recipient').value.trim();
     state.order.phone = $('#phone').value.trim();
     state.order.address = $('#address').value.trim();
-    state.order.email = $('#email').value.trim();
     state.order.note = $('#note').value.trim();
     state.order.date = $('#date').value.trim();
     state.order.occasion = $('#occasion').value.trim();
 
     // Chuyển thông tin sang modal thanh toán
     $('#buyer-name').value = state.order.recipient;
-    $('#buyer-email').value = state.order.email;
     $('#buyer-phone').value = state.order.phone;
 
     showPaymentStep('form');
@@ -333,7 +539,6 @@
     if (!validateForm(formPayment)) return;
 
     state.buyer.name = $('#buyer-name').value.trim();
-    state.buyer.email = $('#buyer-email').value.trim();
     state.buyer.phone = $('#buyer-phone').value.trim();
 
     if (!state.orderCode) state.orderCode = generateOrderCode();
@@ -396,12 +601,10 @@
     state.orderCode = orderCode;
 
     const recipient = state.order.recipient || state.buyer.name;
-    const email = state.buyer.email || state.order.email;
 
     $('#order-code').textContent = orderCode;
     $('#s-recipient').textContent = recipient;
     $('#s-date').textContent = estimatedDeliveryDate();
-    $('#s-email').textContent = email;
 
     showPaymentStep('success');
 
@@ -410,7 +613,6 @@
       recipient: recipient,
       phone: state.order.phone || state.buyer.phone,
       address: state.order.address,
-      email: email,
       note: state.order.note,
       date: state.order.date,
       occasion: state.order.occasion,
@@ -439,7 +641,6 @@
       ['Dịp gửi quà', order.occasion || ''],
       ['Ngày nhận dự kiến', estimatedDeliveryDate()],
       ['Người mua', order.buyerName || ''],
-      ['Email xác nhận', order.email || ''],
       ['Mã đơn chuyển khoản', order.desc || ''],
       ['Số tài khoản nhận', CONFIG.acc + ' (' + CONFIG.bank + ')']
     ];
@@ -462,12 +663,34 @@
   }
 
   // ------------------------------------------
-  //  Header scroll state
+  //  Header scroll state + active nav link
   // ------------------------------------------
   const nav = $('#nav');
+  const navLinks = $$('.nav__link');
+  const navTargets = navLinks
+    .map((link) => $(link.getAttribute('href')))
+    .filter(Boolean);
+
   const onScroll = () => {
     if (window.scrollY > 12) nav.classList.add('is-scrolled');
     else nav.classList.remove('is-scrolled');
+
+    // Đánh dấu link đang active theo section đang hiện
+    const probe = window.innerHeight * 0.35;
+    let currentId = null;
+
+    navTargets.forEach((section) => {
+      if (section.getBoundingClientRect().top <= probe) {
+        currentId = section.id;
+      }
+    });
+
+    navLinks.forEach((link) => {
+      link.classList.toggle(
+        'nav__link--active',
+        link.getAttribute('href') === '#' + currentId
+      );
+    });
   };
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
@@ -505,6 +728,14 @@
     product: PRODUCT,
     buildQrUrl: buildQrUrl
   };
+
+  // ------------------------------------------
+  //  Boot các module
+  // ------------------------------------------
+  initAnnounce();
+  initSlider();
+  initAccordions();
+  initBuybar();
 
   loadConfig();
 })();

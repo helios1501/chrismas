@@ -1,42 +1,64 @@
 // ============================================
 //  MÙA — Holiday Gift Landing
-//  Design tokens (from Figma design)
+//  Design tokens
+//  Bảng màu chủ đạo: Đỏ · Trắng · Xanh dương
 // ============================================
 
-// Palette
-$paper:        #f8f5ed;
-$page:         #f9f7f1;
-$sage:         #eaf0e7;
-$sage-deep:    #d8ddd3;
-$deep:         #173e35;
-$deep-soft:    #244b41;
-$ink:          #173e35;
-$muted:        #66736a;
-$white:        #ffffff;
-$accent:       #a43e46;
-$accent-soft:  #f2e2de;
-$gold:         #d7c19c;
-$line:         #dadfd5;
-$line-soft:    #d8ddd3;
+// --- Font tự host: Instrument Serif (NVN Instrument Serif) ---
+@font-face {
+  font-family: "instrumentserif-regu";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/font/9356instrumentserif-regu.woff2") format("woff2"),
+    url("../assets/font/9356instrumentserif-regu.woff") format("woff");
+}
 
-// Typography
-$font-display: "Playfair Display", "Georgia", "Times New Roman", serif;
+// --- Palette: đỏ / trắng / xanh dương ---
+$paper:        #ffffff;
+$page:         #fbf7f7;
+$red:          #c0262f;
+$red-deep:     #9b1c24;
+$red-soft:     #fbe9ea;
+$blue:         #1b4f9c;
+$blue-deep:    #133a75;
+$blue-light:   #4a8fd4;
+$blue-soft:    #eaf1fb;
+$ink:          #16203c;
+$muted:        #6b7285;
+$white:        #ffffff;
+$gold:         #d7c19c;
+$line:         #e4e7ee;
+$line-soft:    #eef0f5;
+
+$sage:         $blue-soft;
+$sage-deep:    #d9e5f6;
+$deep:         $ink;
+$deep-soft:    #24314f;
+$accent:       $red;
+$accent-soft:  $red-soft;
+
+// --- Typography ---
+// Font mặc định toàn trang: Be Vietnam Pro
 $font-body: "Be Vietnam Pro", -apple-system, "Segoe UI", "Helvetica Neue", sans-serif;
 
-// Spacing
+// Tiêu đề sản phẩm: Instrument Serif (tự host — file local)
+$font-display: "instrumentserif-regu", "Instrument Serif", "Georgia", "Times New Roman", serif;
+
+// --- Spacing ---
 $radius-sm: 5px;
 $radius:    8px;
 $radius-lg: 10px;
 
-$shadow-sm: 0 2px 8px rgba(23, 62, 53, 0.06);
-$shadow:    0 12px 32px rgba(23, 62, 53, 0.10);
-$shadow-lg: 0 24px 60px rgba(23, 62, 53, 0.18);
+$shadow-sm: 0 2px 8px rgba(22, 32, 60, 0.06);
+$shadow:    0 12px 32px rgba(22, 32, 60, 0.10);
+$shadow-lg: 0 24px 60px rgba(22, 32, 60, 0.18);
 
-// Layout
+// --- Layout ---
 $container: 1440px;
 $gutter:    80px;
 
-// Breakpoints
+// --- Breakpoints ---
 $bp-sm: 560px;
 $bp-md: 820px;
 $bp-lg: 1080px;

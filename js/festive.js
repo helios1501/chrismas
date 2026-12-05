@@ -1,6 +1,6 @@
 /* ============================================
  *  MÙA — Hiệu ứng Giáng sinh
- *  Tuyết rơi (canvas) + dải đèn nhấp nháy
+ *  Tuyết rơi (canvas) + dải đèn nhấp nháy trên nav
  * ============================================ */
 (function () {
   'use strict';
@@ -23,49 +23,6 @@
       frag.appendChild(bulb);
     }
     wrap.appendChild(frag);
-  }
-
-  // ------------------------------------------
-  //  Vòng đèn Giáng sinh trên section tối
-  // ------------------------------------------
-  function buildGarland() {
-    const wrap = document.getElementById('garland');
-    if (!wrap) return;
-
-    const count = Math.max(10, Math.round(window.innerWidth / 120));
-    const frag = document.createDocumentFragment();
-
-    for (let i = 0; i < count; i++) {
-      const bulb = document.createElement('span');
-      bulb.className = 'garland__bulb';
-      // vị trí lệch theo hình vòng cung
-      const ratio = count === 1 ? 0.5 : i / (count - 1);
-      bulb.style.left = (ratio * 100).toFixed(2) + '%';
-      bulb.style.top = (6 + Math.sin(ratio * Math.PI) * 22).toFixed(1) + 'px';
-      frag.appendChild(bulb);
-    }
-    wrap.appendChild(frag);
-  }
-
-  // ------------------------------------------
-  //  Sao nhấp nháy rải rác trong section tối
-  // ------------------------------------------
-  function buildStars() {
-    const host = document.getElementById('ritual');
-    if (!host) return;
-
-    const count = 18;
-    const frag = document.createDocumentFragment();
-
-    for (let i = 0; i < count; i++) {
-      const star = document.createElement('span');
-      star.className = 'star';
-      star.style.left = (Math.random() * 100).toFixed(1) + '%';
-      star.style.top = (Math.random() * 100).toFixed(1) + '%';
-      star.style.animationDelay = (Math.random() * 4).toFixed(2) + 's';
-      frag.appendChild(star);
-    }
-    host.appendChild(frag);
   }
 
   // ------------------------------------------
@@ -180,8 +137,6 @@
   // ------------------------------------------
   function init() {
     buildLights();
-    buildGarland();
-    buildStars();
     setupSnow();
   }
 

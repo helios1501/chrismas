@@ -12,6 +12,7 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 96px;
 }
 
 body {
@@ -73,7 +74,7 @@ ul {
 }
 
 :focus-visible {
-  outline: 2px solid $deep;
+  outline: 2px solid $blue;
   outline-offset: 3px;
 }
 
@@ -130,21 +131,21 @@ ul {
 }
 
 .btn--solid {
-  background: $deep;
-  color: $paper;
+  background: $red;
+  color: $white;
 
   &:hover {
-    background: $deep-soft;
+    background: $red-deep;
   }
 }
 
 .btn--outline {
-  background: $paper;
-  color: $deep;
+  background: $white;
+  color: $blue;
   border: 1px solid $line;
 
   &:hover {
-    border-color: $deep;
+    border-color: $blue;
   }
 }
 
@@ -157,24 +158,73 @@ ul {
 }
 
 // ============================================
-//  Announcement bar
+//  Announcement bar — chạy quảng cáo luân phiên
 // ============================================
 .announce {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: $deep;
-  padding: 10px 0;
+  position: relative;
+  background: $red;
+  color: $white;
   overflow: hidden;
 
+  &__viewport {
+    position: relative;
+    display: grid;
+    padding: 10px 0;
+  }
+
   &__text {
-    font-size: 12px;
+    grid-area: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding-inline: 16px;
+    font-size: 12.5px;
+    font-weight: 500;
     line-height: 1.5;
-    color: $paper;
     text-align: center;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    opacity: 0;
+    transform: translateY(100%);
+    transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+
+    &[hidden] {
+      display: flex;
+    }
+
+    &.is-active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    &.is-out {
+      opacity: 0;
+      transform: translateY(-100%);
+    }
+  }
+
+  &__dot {
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: $white;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+    animation: mua-pulse 1.8s ease-in-out infinite;
+  }
+}
+
+@keyframes mua-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.45);
+    opacity: 0.55;
   }
 }
 
@@ -190,18 +240,18 @@ ul {
   justify-content: space-between;
   gap: 24px;
   padding: 24px $gutter;
-  background: $paper;
+  background: $white;
   transition: box-shadow 0.3s ease;
 
   &.is-scrolled {
-    box-shadow: 0 1px 0 rgba(23, 62, 53, 0.08);
+    box-shadow: 0 1px 0 rgba(22, 32, 60, 0.08);
   }
 
   &__brand {
     font-family: $font-display;
     font-size: 44px;
     line-height: 1.5;
-    color: $deep;
+    color: $red;
     flex-shrink: 0;
   }
 
@@ -218,7 +268,7 @@ ul {
   &__link {
     position: relative;
     font-size: 14px;
-    color: $deep;
+    color: $ink;
     padding-bottom: 3px;
     transition: color 0.2s ease;
 
@@ -229,7 +279,7 @@ ul {
       bottom: 0;
       width: 0;
       height: 1px;
-      background: $deep;
+      background: $red;
       transition: width 0.25s ease;
     }
 
@@ -252,101 +302,113 @@ ul {
 }
 
 // ============================================
-//  Hero
+//  Product — 2 cột (gallery | info) giống ru9
 // ============================================
-.hero {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 52px;
-  padding: 24px 56px 64px 80px;
-  background: $paper;
-  overflow: hidden;
+.product {
+  display: grid;
+  gap: 40px;
+  padding: 40px $gutter 56px;
+  background: $white;
 
   @media (min-width: $bp-lg) {
-    flex-direction: row;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: 56px;
+    align-items: start;
   }
 
-  &__copy,
-  &__media {
-    position: relative;
-    z-index: 1;
+  &__gallery {
+    min-width: 0;
   }
 
-  &__copy {
+  // Cột phải — dánh (sticky) khi cuộn dài
+  &__info {
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: 18px;
     align-items: flex-start;
-    width: 100%;
-    max-width: 564px;
-    flex-shrink: 0;
-  }
+    min-width: 0;
 
-  &__eyebrow {
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: $accent;
-  }
-
-  &__title {
-    font-size: 64px;
-    line-height: 1.16;
-    color: $deep;
-    width: 100%;
-
-    span {
-      display: block;
+    @media (min-width: $bp-lg) {
+      position: sticky;
+      top: 104px;
     }
   }
 
-  &__lead {
-    font-size: 17px;
-    line-height: 1.75;
+  &__title {
+    font-size: clamp(30px, 3.6vw, 44px);
+    line-height: 1.18;
+    color: $blue-deep;
+  }
+
+  &__rating {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  &__stars {
+    color: $red;
+    font-size: 14px;
+    letter-spacing: 2px;
+  }
+
+  &__reviews {
+    font-size: 13px;
     color: $muted;
-    width: 100%;
   }
 
   &__offer {
     display: flex;
-    align-items: flex-start;
-    gap: 16px;
+    align-items: baseline;
+    gap: 12px;
     flex-wrap: wrap;
   }
 
   &__price {
     font-family: $font-display;
-    font-size: 32px;
-    line-height: 1.5;
-    color: $deep;
+    font-size: 34px;
+    line-height: 1.3;
+    color: $red;
   }
 
   &__price-old {
-    font-size: 16px;
-    line-height: 1.5;
+    font-size: 15px;
     color: $muted;
     text-decoration: line-through;
     text-decoration-thickness: 1px;
   }
 
   &__badge {
-    background: $accent-soft;
+    background: $red-soft;
     color: $accent;
     border-radius: 30px;
-    padding: 5px 10px;
-    font-size: 11px;
-    font-weight: 500;
+    padding: 4px 10px;
+    font-size: 11.5px;
+    font-weight: 600;
     white-space: nowrap;
+  }
+
+  &__lead {
+    font-size: 15.5px;
+    line-height: 1.75;
+    color: $muted;
+  }
+
+  &__specs {
+    width: 100%;
+    border-top: 1px solid $line-soft;
+    border-bottom: 1px solid $line-soft;
   }
 
   &__actions {
     display: flex;
-    gap: 16px;
-    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
     flex-wrap: wrap;
+  }
+
+  &__cta {
+    flex: 1 1 220px;
   }
 
   &__note {
@@ -355,23 +417,255 @@ ul {
     color: $muted;
   }
 
-  &__media {
-    position: relative;
-    flex-shrink: 0;
+  &__perks {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
     width: 100%;
-    height: 630px;
-    border-radius: 180px 180px 10px 10px;
+    padding: 16px 18px;
+    border-radius: $radius;
+    background: $blue-soft;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      color: $blue-deep;
+    }
+
+    svg {
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
+      color: $blue;
+    }
+  }
+}
+
+// Dòng thông số
+.spec {
+  display: flex;
+  gap: 16px;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 11px 0;
+  border-bottom: 1px solid $line-soft;
+  font-size: 14px;
+
+  &:last-child {
+    border-bottom: 0;
+  }
+
+  &__label {
+    color: $muted;
+    flex-shrink: 0;
+  }
+
+  &__value {
+    color: $blue-deep;
+    font-weight: 500;
+    text-align: right;
+  }
+}
+
+// ============================================
+//  Gallery — ảnh lớn + dải thumbnail bên dưới
+// ============================================
+.gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+
+  &__stage {
+    position: relative;
     overflow: hidden;
-    background: $sage;
+    border-radius: $radius-lg;
+    background: $blue-soft;
+    border: 1px solid $line-soft;
+  }
+
+  &__track {
+    display: flex;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+
+  &__slide {
+    position: relative;
+    flex: 0 0 100%;
+    min-width: 0;
+    margin: 0;
 
     img {
-      position: absolute;
-      inset: 0;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      background: $blue-soft;
+    }
+  }
+
+  &__nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92);
+    color: $blue-deep;
+    box-shadow: $shadow;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+
+    svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    &:hover {
+      background: $white;
+      transform: translateY(-50%) scale(1.08);
+    }
+
+    &--prev {
+      left: 14px;
+    }
+
+    &--next {
+      right: 14px;
+    }
+  }
+
+  &__counter {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    z-index: 3;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.9);
+    color: $blue-deep;
+    font-size: 12px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  // Dải thumbnail nhỏ
+  &__thumbs {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: thin;
+
+    &::-webkit-scrollbar {
+      height: 4px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: $line;
+      border-radius: 999px;
+    }
+  }
+
+  &__thumb {
+    position: relative;
+    flex: 0 0 auto;
+    width: 76px;
+    height: 76px;
+    padding: 0;
+    border: 1px solid $line-soft;
+    border-radius: $radius-sm;
+    overflow: hidden;
+    background: $blue-soft;
+    cursor: pointer;
+    transition: border-color 0.2s ease, opacity 0.2s ease;
+    opacity: 0.62;
+
+    img {
       width: 100%;
       height: 100%;
-      max-width: none;
       object-fit: cover;
     }
+
+    &:hover {
+      opacity: 1;
+    }
+
+    &.is-active {
+      border-color: $blue;
+      opacity: 1;
+      box-shadow: 0 0 0 1px $blue;
+    }
+  }
+}
+
+// ============================================
+//  Accordion (mô tả, cửa hàng)
+// ============================================
+.accordion {
+  width: 100%;
+  border-top: 1px solid $line-soft;
+
+  &:last-of-type {
+    border-bottom: 1px solid $line-soft;
+  }
+
+  &__trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    padding: 15px 0;
+    font-size: 14.5px;
+    font-weight: 500;
+    color: $blue-deep;
+    text-align: left;
+
+    svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      color: $muted;
+      transition: transform 0.25s ease;
+    }
+
+    &[aria-expanded="true"] svg {
+      transform: rotate(180deg);
+    }
+  }
+
+  &__panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+
+    > * {
+      overflow: hidden;
+    }
+
+    p {
+      font-size: 14px;
+      line-height: 1.7;
+      color: $muted;
+
+      & + p {
+        margin-top: 10px;
+      }
+    }
+  }
+
+  &.is-open &__panel {
+    grid-template-rows: 1fr;
+  }
+
+  &.is-open &__panel p {
+    padding-bottom: 4px;
   }
 }
 
@@ -384,7 +678,7 @@ ul {
   justify-content: space-between;
   gap: 24px;
   flex-wrap: wrap;
-  background: $sage;
+  background: $blue-soft;
   padding: 27px $gutter;
 }
 
@@ -403,152 +697,7 @@ ul {
   &__label {
     font-size: 14px;
     font-weight: 500;
-    color: $deep;
-  }
-}
-
-// ============================================
-//  Inside the box
-// ============================================
-.inside {
-  display: flex;
-  flex-direction: column;
-  gap: 40px;
-  padding: $gutter;
-
-  &__head {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    align-items: center;
-    width: 100%;
-  }
-
-  &__title {
-    font-size: 42px;
-    color: $deep;
-    text-align: center;
-  }
-
-  &__lead {
-    font-size: 15px;
-    color: $muted;
-    text-align: center;
-  }
-
-  &__grid {
-    display: grid;
-    gap: 24px;
-    width: 100%;
-
-    @media (min-width: $bp-md) {
-      grid-template-columns: repeat(3, 1fr);
-    }
-  }
-}
-
-.gift {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  align-items: flex-start;
-  min-width: 0;
-
-  &__media {
-    position: relative;
-    width: 100%;
-    height: 300px;
-    border-radius: $radius;
-    overflow: hidden;
-    background: $sage-deep;
-
-    img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      max-width: none;
-      object-fit: cover;
-    }
-  }
-
-  &__name {
-    font-size: 26px;
-    line-height: 1.5;
-    color: $deep;
-  }
-
-  &__text {
-    font-size: 14px;
-    color: $muted;
-  }
-}
-
-// ============================================
-//  A little ritual (dark band)
-// ============================================
-.ritual {
-  display: flex;
-  align-items: center;
-  gap: 80px;
-  background: $deep;
-  padding: 64px $gutter;
-
-  &__media {
-    position: relative;
-    flex: 1;
-    max-width: 580px;
-    height: 460px;
-    flex-shrink: 0;
-    border-radius: $radius;
-    overflow: hidden;
-    background: $deep-soft;
-
-    img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      max-width: none;
-      object-fit: cover;
-    }
-  }
-
-  &__copy {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-    align-items: flex-start;
-    flex: 1 1 0;
-    min-width: 0;
-  }
-
-  &__title {
-    font-size: 44px;
-    line-height: 1.25;
-    color: $paper;
-
-    span {
-      display: block;
-    }
-  }
-
-  &__text {
-    font-size: 16px;
-    line-height: 1.5;
-    color: #dae2d8;
-  }
-
-  &__link {
-    padding-top: 12px;
-    font-size: 15px;
-    font-weight: 500;
-    color: $paper;
-    transition: opacity 0.2s ease;
-
-    &:hover {
-      opacity: 0.75;
-    }
+    color: $blue-deep;
   }
 }
 
@@ -571,7 +720,7 @@ ul {
 
   &__title {
     font-size: 40px;
-    color: $deep;
+    color: $blue-deep;
     text-align: center;
   }
 
@@ -605,7 +754,7 @@ ul {
     font-family: $font-body;
     font-size: 19px;
     font-weight: 500;
-    color: $deep;
+    color: $blue-deep;
   }
 
   &__text {
@@ -622,7 +771,7 @@ ul {
   flex-direction: column;
   gap: 40px;
   align-items: flex-start;
-  background: $sage;
+  background: $blue-soft;
   padding: $gutter;
 
   &__head {
@@ -635,7 +784,7 @@ ul {
 
   &__title {
     font-size: 46px;
-    color: $deep;
+    color: $blue-deep;
   }
 
   &__lead {
@@ -680,7 +829,7 @@ ul {
   &__name {
     font-size: 30px;
     line-height: 1.5;
-    color: $deep;
+    color: $blue-deep;
   }
 
   &__text {
@@ -692,11 +841,11 @@ ul {
   &__wrap {
     width: 100%;
     padding: 12px 16px;
-    border: 1px solid $deep;
+    border: 1px solid $blue;
     border-radius: $radius-sm;
     font-size: 13px;
     line-height: 1.5;
-    color: $deep;
+    color: $blue-deep;
   }
 
   &__row {
@@ -713,7 +862,7 @@ ul {
 
     strong {
       font-weight: 500;
-      color: $deep;
+      color: $blue-deep;
     }
   }
 
@@ -728,14 +877,14 @@ ul {
     span {
       font-size: 16px;
       font-weight: 500;
-      color: $deep;
+      color: $blue-deep;
     }
 
     strong {
       font-family: $font-display;
       font-size: 28px;
       font-weight: 400;
-      color: $deep;
+      color: $red;
     }
   }
 }
@@ -757,7 +906,7 @@ ul {
   &__title {
     font-size: 25px;
     line-height: 1.5;
-    color: $deep;
+    color: $blue-deep;
     width: 100%;
   }
 
@@ -801,7 +950,7 @@ ul {
   &__label {
     font-size: 12px;
     font-weight: 500;
-    color: $deep;
+    color: $blue-deep;
     width: 100%;
 
     &--standalone {
@@ -826,13 +975,13 @@ ul {
 
     &:focus {
       outline: none;
-      border-color: $deep;
-      box-shadow: 0 0 0 3px rgba(23, 62, 53, 0.1);
+      border-color: $blue;
+      box-shadow: 0 0 0 3px rgba(27, 79, 156, 0.1);
     }
 
     &.is-invalid {
       border-color: $accent;
-      box-shadow: 0 0 0 3px rgba(164, 62, 70, 0.12);
+      box-shadow: 0 0 0 3px rgba(192, 38, 47, 0.12);
     }
   }
 
@@ -869,12 +1018,12 @@ ul {
   flex: 1 1 0;
   min-width: 0;
   padding: 14px;
-  border: 1px solid $deep;
+  border: 1px solid $blue;
   border-radius: $radius-sm;
-  background: $sage;
+  background: $blue-soft;
   font-size: 12px;
   font-weight: 500;
-  color: $deep;
+  color: $blue-deep;
   cursor: pointer;
   transition: border-color 0.2s ease, background-color 0.2s ease;
 
@@ -885,8 +1034,8 @@ ul {
   }
 
   &:has(input:checked) {
-    border-color: $deep;
-    background: $sage;
+    border-color: $blue;
+    background: $blue-soft;
   }
 }
 
@@ -902,7 +1051,7 @@ ul {
 
   &__title {
     font-size: 40px;
-    color: $deep;
+    color: $blue-deep;
     text-align: center;
     width: 100%;
   }
@@ -920,7 +1069,7 @@ ul {
   &__q {
     font-size: 16px;
     font-weight: 500;
-    color: $deep;
+    color: $blue-deep;
     width: 100%;
   }
 
@@ -932,6 +1081,63 @@ ul {
 }
 
 // ============================================
+//  Sticky buy bar — neo xuống phần nhập thông tin
+// ============================================
+.buybar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 70;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-top: 1px solid $line;
+  box-shadow: 0 -8px 30px rgba(22, 32, 60, 0.08);
+  transform: translateY(110%);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+
+  &.is-shown {
+    transform: translateY(0);
+  }
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 12px;
+  }
+
+  &__info {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+
+  &__name {
+    font-family: $font-display;
+    font-size: 20px;
+    color: $blue-deep;
+  }
+
+  &__price {
+    font-size: 15px;
+    font-weight: 600;
+    color: $red;
+  }
+
+  &__cta {
+    flex-shrink: 0;
+    padding: 13px 32px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+}
+
+// ============================================
 //  Footer
 // ============================================
 .footer {
@@ -939,7 +1145,7 @@ ul {
   flex-direction: column;
   gap: 28px;
   align-items: flex-start;
-  background: $deep;
+  background: $blue-deep;
   padding: 44px $gutter;
 
   &__top {
@@ -962,12 +1168,12 @@ ul {
     font-family: $font-display;
     font-size: 48px;
     line-height: 1.5;
-    color: $paper;
+    color: $white;
   }
 
   &__tagline {
     font-size: 14px;
-    color: #d9e2d8;
+    color: #cdd9ec;
   }
 
   &__nav {
@@ -975,7 +1181,7 @@ ul {
     gap: 40px;
     align-items: flex-start;
     font-size: 13px;
-    color: $paper;
+    color: $white;
 
     a {
       transition: opacity 0.2s ease;
@@ -994,7 +1200,7 @@ ul {
     flex-wrap: wrap;
     width: 100%;
     font-size: 11px;
-    color: #c6d3c9;
+    color: #a9bcd9;
   }
 }
 
@@ -1017,6 +1223,7 @@ ul {
     transition: none;
   }
 }
+
 .wrap-inner {
   max-width: $container;
   margin-inline: auto;

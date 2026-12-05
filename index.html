@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DEMO - MÙA — Quà Tết, gửi người thương</title>
+<title>MÙA — Gói quà Tết, gửi người thương</title>
 <meta name="description" content="MÙA — gói quà Tết dành cho người thương. Nến thơm, trà ấm, bánh bơ. Chọn quà, gửi lời nhắn và hoàn tất ngay tại đây.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -16,9 +16,22 @@
 <!-- ================= TUYẾT RƠI ================= -->
 <canvas class="snow-canvas" id="snow-canvas" aria-hidden="true"></canvas>
 
-<!-- ================= ANNOUNCEMENT ================= -->
+<!-- ================= ANNOUNCEMENT (chạy quảng cáo) ================= -->
 <div class="announce">
-  <p class="announce__text">MÙA CỦA YÊU THƯƠNG  ·  Miễn phí giao hàng cho mọi hộp quà  ·  Tặng kèm thiệp viết tay</p>
+  <div class="announce__viewport">
+    <p class="announce__text is-active" data-announce>
+      <span class="announce__dot" aria-hidden="true"></span>
+      Miễn phí giao hàng cho mọi hộp quà · Tặng kèm thiệp viết tay
+    </p>
+    <p class="announce__text" data-announce hidden>
+      <span class="announce__dot" aria-hidden="true"></span>
+      Ưu đãi lần 1 — Giảm tới 20% cho phụ kiện bất kỳ sản phẩm nào
+    </p>
+    <p class="announce__text" data-announce hidden>
+      <span class="announce__dot" aria-hidden="true"></span>
+      Ưu đãi lần 2 — Giảm 30% khi mua 2 sản phẩm trở lên
+    </p>
+  </div>
 </div>
 
 <!-- ================= NAVIGATION ================= -->
@@ -28,53 +41,176 @@
   <a href="#top" class="nav__brand">mùa.</a>
 
   <nav class="nav__menu" aria-label="Điều hướng chính">
-    <a class="nav__link nav__link--active" href="#inside">Hộp quà mùa lễ</a>
-    <a class="nav__link" href="#ritual">Điều làm nên Mùa</a>
+    <a class="nav__link nav__link--active" href="#product">Hộp quà mùa lễ</a>
+    <a class="nav__link" href="#details">Chi tiết sản phẩm</a>
     <a class="nav__link" href="#questions">Hỏi Mùa một chút</a>
   </nav>
 
-  <button class="btn btn--solid" data-scroll-to="#checkout">Gửi một hộp  →</button>
+  <button class="btn btn--solid" data-scroll-to="#checkout">Mua ngay</button>
 </header>
 
 <main class="wrap-inner" id="top">
 
-  <!-- ================= HERO ================= -->
-  <section class="hero">
-    <span class="hero__glow hero__glow--a" aria-hidden="true"></span>
-    <span class="hero__glow hero__glow--b" aria-hidden="true"></span>
+  <!-- ================= PRODUCT (2 cột: gallery | thông tin) ================= -->
+  <section class="product" id="product">
+    <!-- ---------- Cột trái: gallery ---------- -->
+    <div class="product__gallery">
+      <div class="gallery" id="gallery" aria-roledescription="carousel" aria-label="Hình sản phẩm">
+        <div class="gallery__stage">
+          <div class="gallery__track" id="slider-track">
+            <figure class="gallery__slide">
+              <img src="assets/products/product-1.webp" alt="Hộp quà An Lành tổng thể" />
+            </figure>
+            <figure class="gallery__slide">
+              <img src="assets/products/product-2.webp" alt="Nến thơm trong hộp quà" />
+            </figure>
+            <figure class="gallery__slide">
+              <img src="assets/products/product-3.webp" alt="Trà và bánh bơ mùa lễ" />
+            </figure>
+            <figure class="gallery__slide">
+              <img src="assets/products/product-4.webp" alt="Thiệp viết tay và nơ quà" />
+            </figure>
+          </div>
 
-    <div class="hero__copy">
-      <p class="hero__eyebrow">THE SEASON OF GIVING · HOLIDAY 2026</p>
+          <button class="gallery__nav gallery__nav--prev" type="button" data-slider-prev aria-label="Ảnh trước">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
+          </button>
+          <button class="gallery__nav gallery__nav--next" type="button" data-slider-next aria-label="Ảnh tiếp theo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg>
+          </button>
 
-      <h1 class="hero__title">
-        <span>Gói chút ấm áp,</span>
-        <span>gửi người thương.</span>
-        <i class="sparkle sparkle--1" aria-hidden="true"></i>
-        <i class="sparkle sparkle--2" aria-hidden="true"></i>
-        <i class="sparkle sparkle--3" aria-hidden="true"></i>
-      </h1>
+          <span class="gallery__counter" id="gallery-counter" aria-live="polite">1 / 4</span>
+        </div>
 
-      <p class="hero__lead">
-        Một ngọn nến thơm. Một tách trà ấm. Vài chiếc bánh ngọt. Đủ để nói lời cảm ơn, và làm Giáng sinh gần nhau hơn.
-      </p>
-
-      <div class="hero__offer">
-        <span class="hero__price">689.000₫</span>
-        <span class="hero__price-old">820.000₫</span>
-        <span class="hero__badge">Ưu đãi mùa lễ −16%</span>
+        <!-- Dải thumbnail nhỏ bên dưới (như ru9) -->
+        <div class="gallery__thumbs" id="slider-thumbs" role="tablist" aria-label="Chọn ảnh"></div>
       </div>
-
-      <div class="hero__actions">
-        <button class="btn btn--solid btn--festive" data-scroll-to="#checkout">Chọn hộp quà của bạn  →</button>
-        <button class="btn btn--outline" data-scroll-to="#inside">Khám phá bên trong  ↓</button>
-      </div>
-
-      <p class="hero__note">Gói quà chỉn chu  ·  Thiệp viết tay miễn phí  ·  Giao tận tay</p>
     </div>
 
-    <div class="hero__media">
-      <span class="snow-cap" aria-hidden="true"></span>
-      <img src="assets/hero-gift.jpg" alt="Hộp quà MÙA — nến thơm, trà và bánh bơ" />
+    <!-- ---------- Cột phải: thông tin sản phẩm (sticky) ---------- -->
+    <div class="product__info">
+      <div class="product__info-inner">
+        <p class="kicker">THE SEASON OF GIVING · HOLIDAY 2026</p>
+
+        <h1 class="product__title">Gói chút ấm áp, gửi người thương.</h1>
+
+        <div class="product__rating" aria-label="Đánh giá 5 trên 5">
+          <span class="product__stars" aria-hidden="true">★★★★★</span>
+          <span class="product__reviews">(0 đánh giá)</span>
+        </div>
+
+        <div class="product__offer">
+          <span class="product__price">689.000₫</span>
+          <span class="product__price-old">820.000₫</span>
+          <span class="product__badge">−16%</span>
+        </div>
+
+        <p class="product__lead">
+          Một ngọn nến thơm. Một tách trà ấm. Vài chiếc bánh ngọt. Đủ để nói lời cảm ơn,
+          và làm Giáng sinh gần nhau hơn.
+        </p>
+
+        <ul class="product__specs">
+          <li class="spec">
+            <span class="spec__label">Bên trong gồm</span>
+            <span class="spec__value">Nến Rừng Đông · Trà hoa mộc · Bánh bơ hạnh nhân</span>
+          </li>
+          <li class="spec">
+            <span class="spec__label">Quy cách</span>
+            <span class="spec__value">1 hộp · Hộp cứng màu kem · Nơ vải mềm</span>
+          </li>
+          <li class="spec">
+            <span class="spec__label">Giao hàng</span>
+            <span class="spec__value">Miễn phí · 2–3 ngày làm việc</span>
+          </li>
+        </ul>
+
+        <div class="product__actions">
+          <button class="btn btn--solid btn--lg product__cta" data-scroll-to="#checkout">Mua ngay</button>
+          <button class="btn btn--outline btn--lg" data-scroll-to="#checkout">Thêm vào giỏ</button>
+        </div>
+
+        <p class="product__note">Gói quà chỉn chu · Thiệp viết tay miễn phí · Giao tận tay</p>
+
+        <ul class="product__perks">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v8H3zM14 10h4l3 3v2h-7z"></path><circle cx="7" cy="17" r="2"></circle><circle cx="17" cy="17" r="2"></circle></svg>
+            <span>Miễn phí vận chuyển</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V7z"></path></svg>
+            <span>Bảo hành đổi trả linh hoạt</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><path d="M2 10h20"></path></svg>
+            <span>Thanh toán linh hoạt · VietQR</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Nội dung mô tả chảy bên dưới (tạo khoảng trượt cho phần sticky) -->
+      <div class="product__detail">
+        <div class="accordion">
+          <button class="accordion__trigger" type="button" aria-expanded="true">
+            <span>Mô tả</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+          </button>
+          <div class="accordion__panel">
+            <p>
+              Một ngọn nến thơm Rừng Đông với hương gỗ tuyết tùng &amp; cam ngọt, sáp đậu nành 180g
+              cho khoảng 35 giờ ấm áp. Một túi trà ô long hoa mộc 80g, hương dịu thanh dành cho những
+              câu chuyện không vội. Và vài chiếc bánh bơ hạnh nhân 150g, nướng vàng giòn, để sẻ chia.
+            </p>
+            <p>
+              Mỗi hộp đi kèm nơ vải mềm và thiệp viết tay theo lời nhắn của bạn.
+            </p>
+          </div>
+        </div>
+
+        <div class="accordion">
+          <button class="accordion__trigger" type="button" aria-expanded="false">
+            <span>Hệ thống cửa hàng</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+          </button>
+          <div class="accordion__panel">
+            <p>
+              Mùa giao trực tiếp tận nơi trên toàn quốc. Chọn ngày nhận mong muốn khi đặt hàng,
+              Mùa sẽ xác nhận lịch giao trước khi gửi quà.
+            </p>
+          </div>
+        </div>
+
+        <div class="accordion">
+          <button class="accordion__trigger" type="button" aria-expanded="false">
+            <span>Lý do bạn nên chọn sản phẩm</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+          </button>
+          <div class="accordion__panel">
+            <p>
+              Mùa chỉ chọn những món quà lành, có nguồn gốc rõ ràng và đóng gói cẩn thận trong hộp
+              cứng màu kem, kèm nơ vải mềm. Bạn không cần chuẩn bị gì thêm — chỉ cần viết lời nhắn
+              và chọn ngày nhận, phần còn lại Mùa lo.
+            </p>
+            <p>
+              Mùa giao tận nơi trong 2–3 ngày làm việc và xác nhận lịch trước khi gửi quà, để bạn
+              luôn nhận đúng dịp mình muốn tặng.
+            </p>
+          </div>
+        </div>
+
+        <div class="accordion">
+          <button class="accordion__trigger" type="button" aria-expanded="false">
+            <span>Bảo quản &amp; dị ứng</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+          </button>
+          <div class="accordion__panel">
+            <p>
+              Bảo quản nơi khô mát, tránh ánh nắng trực tiếp. Bánh có bơ sữa, lúa mì và hạnh nhân;
+              vui lòng cân nhắc nếu người nhận có dị ứng với các thành phần này.
+            </p>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -94,71 +230,8 @@
     </div>
   </section>
 
-  <!-- ================= INSIDE THE BOX ================= -->
-  <section class="inside" id="inside">
-    <div class="inside__head">
-      <p class="kicker kicker--center">MỞ HỘP, MỞ NIỀM VUI</p>
-      <h2 class="inside__title">Ba món quà nhỏ. Một mùa thật ấm.</h2>
-      <p class="inside__lead">Những điều giản dị, được Mùa chọn để bạn trao đi thật nhiều yêu thương.</p>
-    </div>
-
-    <div class="inside__grid">
-      <article class="gift">
-        <div class="gift__media">
-          <img src="assets/gift-candle.jpg" alt="Nến thơm Rừng Đông" />
-        </div>
-        <p class="kicker">01 / THẮP CHÚT BÌNH YÊN</p>
-        <h3 class="gift__name">Nến thơm Rừng Đông</h3>
-        <p class="gift__text">Hương gỗ tuyết tùng &amp; cam ngọt. Sáp đậu nành 180g, cho khoảng 35 giờ ấm áp.</p>
-      </article>
-
-      <article class="gift">
-        <div class="gift__media">
-          <img src="assets/gift-tea.jpg" alt="Trà ấm Ngày Đoàn Viên" />
-        </div>
-        <p class="kicker">02 / NHẤP MỘT NGỤM AN YÊN</p>
-        <h3 class="gift__name">Trà ấm Ngày Đoàn Viên</h3>
-        <p class="gift__text">Trà ô long hoa mộc 80g. Hương dịu thanh, dành cho những câu chuyện không vội.</p>
-      </article>
-
-      <article class="gift">
-        <div class="gift__media">
-          <img src="assets/gift-butter.jpg" alt="Bánh bơ Mùa Hạnh Phúc" />
-        </div>
-        <p class="kicker">03 / NẾM MỘT CHÚT NGỌT NGÀO</p>
-        <h3 class="gift__name">Bánh bơ Mùa Hạnh Phúc</h3>
-        <p class="gift__text">Bánh bơ hạnh nhân 150g, nướng vàng giòn. Một chút ngọt ngào để sẻ chia.</p>
-      </article>
-    </div>
-  </section>
-
-  <!-- ================= A LITTLE RITUAL ================= -->
-  <section class="ritual" id="ritual">
-    <div class="garland" id="garland" aria-hidden="true"></div>
-
-    <div class="ritual__media">
-      <img src="assets/gift-home.jpg" alt="Người thương mở hộp quà tại nhà" />
-    </div>
-
-    <div class="ritual__copy">
-      <p class="kicker kicker--gold">THANKSGIVING → CHRISTMAS</p>
-      <h2 class="ritual__title">
-        <span>Có những lời thương,</span>
-        <span>chỉ cần một món quà.</span>
-      </h2>
-      <p class="ritual__text">
-        Một lời cảm ơn cho người luôn ở đó. Một chút ấm áp cho người đang ở xa. Hay một món quà dịu dàng cho chính mình.
-      </p>
-      <p class="ritual__text">
-        Không cần điều gì quá lớn.<br>
-        Chỉ cần được nhớ đến, đã là một mùa vui.
-      </p>
-      <button class="ritual__link" data-scroll-to="#checkout">Gửi một điều ấm áp  →</button>
-    </div>
-  </section>
-
   <!-- ================= GIFT DETAILS ================= -->
-  <section class="details">
+  <section class="details" id="details">
     <div class="details__head">
       <p class="kicker kicker--center">BẠN CHỌN QUÀ. MÙA CHĂM CHÚT PHẦN CÒN LẠI.</p>
       <h2 class="details__title">Từ đôi tay Mùa, đến người bạn thương.</h2>
@@ -195,7 +268,7 @@
       <!-- Tóm tắt đơn hàng -->
       <div class="summary">
         <div class="summary__media">
-          <img src="assets/hero-gift.jpg" alt="Hộp quà An Lành" />
+          <img src="assets/products/product-1.webp" alt="Hộp quà An Lành" />
         </div>
         <h3 class="summary__name">Hộp quà An Lành</h3>
         <p class="summary__text">
@@ -238,12 +311,6 @@
             <input class="field__control" type="tel" id="phone" name="phone" placeholder="090 123 4567" autocomplete="tel" required>
             <p class="field__error" data-error-for="phone">Vui lòng nhập số điện thoại hợp lệ.</p>
           </div>
-        </div>
-
-        <div class="field">
-          <label class="field__label" for="email">Email nhận xác nhận</label>
-          <input class="field__control" type="email" id="email" name="email" placeholder="an.nguyen@example.com" autocomplete="email" required>
-          <p class="field__error" data-error-for="email">Vui lòng nhập email hợp lệ để nhận xác nhận.</p>
         </div>
 
         <div class="field">
@@ -312,6 +379,17 @@
 
 </main>
 
+<!-- ================= STICKY BUY BAR ================= -->
+<div class="buybar" id="buybar">
+  <div class="buybar__inner wrap-inner">
+    <div class="buybar__info">
+      <span class="buybar__name">Hộp quà An Lành</span>
+      <span class="buybar__price">689.000₫</span>
+    </div>
+    <button class="btn btn--solid buybar__cta" data-scroll-to="#checkout">Mua ngay</button>
+  </div>
+</div>
+
 <!-- ================= FOOTER ================= -->
 <footer class="footer wrap-inner">
   <div class="footer__top">
@@ -321,8 +399,8 @@
     </div>
 
     <nav class="footer__nav" aria-label="Điều hướng cuối trang">
-      <a href="#inside">Hộp quà mùa lễ</a>
-      <a href="#ritual">Câu chuyện của Mùa</a>
+      <a href="#product">Hộp quà mùa lễ</a>
+      <a href="#details">Chi tiết sản phẩm</a>
       <a href="#questions">Câu hỏi thường gặp</a>
     </nav>
   </div>
@@ -352,7 +430,7 @@
       <div id="pay-step-form">
         <div class="pay__summary">
           <div class="pay__item">
-            <img class="pay__thumb" src="assets/hero-gift.jpg" alt="Hộp Quà An Lành" />
+            <img class="pay__thumb" src="assets/products/product-1.webp" alt="Hộp Quà An Lành" />
             <div>
               <div class="pay__name">Hộp Quà An Lành</div>
               <div class="pay__qty">1 hộp</div>
@@ -369,12 +447,6 @@
             <label class="field__label" for="buyer-name">Họ tên người mua</label>
             <input class="field__control" type="text" id="buyer-name" name="buyer_name" placeholder="Nguyễn An" autocomplete="name" required>
             <p class="field__error" data-error-for="buyer-name">Vui lòng nhập họ tên.</p>
-          </div>
-
-          <div class="field">
-            <label class="field__label" for="buyer-email">Email nhận xác nhận đơn hàng</label>
-            <input class="field__control" type="email" id="buyer-email" name="buyer_email" placeholder="an.nguyen@example.com" autocomplete="email" required>
-            <p class="field__error" data-error-for="buyer-email">Vui lòng nhập email hợp lệ để nhận xác nhận.</p>
           </div>
 
           <div class="field">
@@ -403,7 +475,7 @@
       <div id="pay-step-qr" hidden>
         <div class="pay__summary">
           <div class="pay__item">
-            <img class="pay__thumb" src="assets/hero-gift.jpg" alt="Hộp Quà An Lành" />
+            <img class="pay__thumb" src="assets/products/product-1.webp" alt="Hộp Quà An Lành" />
             <div>
               <div class="pay__name">Hộp Quà An Lành</div>
               <div class="pay__qty">1 hộp</div>
@@ -477,7 +549,7 @@
           </div>
           <h3 class="success__title">Đã ghi nhận đơn hàng!</h3>
           <p class="success__text">
-            Chúng tôi đã gửi thông tin đơn hàng tới email của bạn để xác nhận.
+            Chúng tôi đã ghi nhận thông tin đơn hàng của bạn.
             Mã đơn hàng:
           </p>
           <span class="success__code" id="order-code">—</span>
@@ -486,7 +558,6 @@
             <div class="success__row"><span>Người nhận</span><strong id="s-recipient">—</strong></div>
             <div class="success__row"><span>Ngày nhận dự kiến</span><strong id="s-date">—</strong></div>
             <div class="success__row"><span>Tổng thanh toán</span><strong>689.000₫</strong></div>
-            <div class="success__row"><span>Email xác nhận</span><strong id="s-email">—</strong></div>
           </div>
 
           <div class="success__actions">

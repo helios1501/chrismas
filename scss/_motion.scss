@@ -33,146 +33,28 @@
   }
 }
 
-@keyframes mua-fade-in-photo {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes mua-rise-photo {
-  from {
-    --mua-translateY: 26px;
-  }
-  to {
-    --mua-translateY: 0px;
-  }
-}
-
-@keyframes mua-fade-in-gift-1 {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes mua-rise-gift-1 {
-  from {
-    --mua-translateY: 26px;
-  }
-  to {
-    --mua-translateY: 0px;
-  }
-}
-
-@keyframes mua-fade-in-gift-2 {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes mua-rise-gift-2 {
-  from {
-    --mua-translateY: 26px;
-  }
-  to {
-    --mua-translateY: 0px;
-  }
-}
-
-@keyframes mua-fade-in-gift-3 {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes mua-rise-gift-3 {
-  from {
-    --mua-translateY: 26px;
-  }
-  to {
-    --mua-translateY: 0px;
-  }
-}
-
-@keyframes mua-fade-in-ritual {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes mua-rise-ritual {
-  from {
-    --mua-translateY: 26px;
-  }
-  to {
-    --mua-translateY: 0px;
-  }
-}
-
 // Áp dụng — animation-fill-mode forwards để giữ trạng thái cuối
-.hero__copy {
+.product__gallery {
   animation: mua-fade-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both,
     mua-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
   animation-delay: 0.05s, 0.05s;
 }
 
-.hero__media {
-  animation: mua-fade-in-photo 1s cubic-bezier(0.22, 1, 0.36, 1) both,
-    mua-rise-photo 1s cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: 0.2s, 0.2s;
+.product__info {
+  animation: mua-fade-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both,
+    mua-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: 0.18s, 0.18s;
 }
 
-.gift:nth-child(1) {
-  animation: mua-fade-in-gift-1 0.9s cubic-bezier(0.22, 1, 0.36, 1) both,
-    mua-rise-gift-1 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: 0.35s, 0.35s;
-}
-
-.gift:nth-child(2) {
-  animation: mua-fade-in-gift-2 0.9s cubic-bezier(0.22, 1, 0.36, 1) both,
-    mua-rise-gift-2 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: 0.45s, 0.45s;
-}
-
-.gift:nth-child(3) {
-  animation: mua-fade-in-gift-3 0.9s cubic-bezier(0.22, 1, 0.36, 1) both,
-    mua-rise-gift-3 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: 0.55s, 0.55s;
-}
-
-.ritual__copy {
-  animation: mua-fade-in-ritual 0.9s cubic-bezier(0.22, 1, 0.36, 1) both,
-    mua-rise-ritual 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: 0.3s, 0.3s;
-}
-
-.hero__copy,
-.hero__media,
-.gift,
-.ritual__copy {
+.product__gallery,
+.product__info {
   transform: translateY(var(--mua-translateY, 0px));
   transform-origin: 50% 50%;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero__copy,
-  .hero__media,
-  .gift,
-  .ritual__copy {
+  .product__gallery,
+  .product__info {
     animation: none;
     opacity: 1;
     transform: none;
